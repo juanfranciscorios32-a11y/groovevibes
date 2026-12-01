@@ -1795,6 +1795,39 @@
   .logout-btn:hover {
     background: #ff6b82 !important;
   }
+
+  /* Previsión — planilla mensual (Por cobrar | Pagos | Ingresos | Gastos) */
+  .plan-nav { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .plan-nav .btn { font-size:12px; padding:7px 12px; }
+  .plan-mes { font-family:var(--display); font-weight:700; font-size:18px; min-width:170px; text-align:center; }
+  .plan-resumen { margin-bottom:16px; flex-wrap:wrap; }
+  .plan-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; align-items:start; }
+  @media (max-width:1100px) { .plan-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width:640px) { .plan-grid { grid-template-columns:1fr; } }
+  .plan-col { background:var(--surface); border:1px solid var(--border); border-radius:12px; display:flex; flex-direction:column; min-height:260px; overflow:hidden; }
+  .plan-col-head { border-top:3px solid var(--accent); padding:12px 14px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; background:var(--surface2); }
+  .plan-alta { padding:10px 12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:6px; }
+  .plan-alta .form-input, .plan-row-edit .form-input { font-size:12px; padding:6px 8px; }
+  .plan-alta-btn { font-size:12px; padding:6px 10px; }
+  .plan-row-inputs { display:flex; gap:6px; }
+  .plan-row-inputs .form-input { flex:1; min-width:0; }
+  .plan-col-body { flex:1; }
+  .plan-row { padding:9px 12px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:3px; }
+  .plan-row-edit { gap:6px; background:var(--surface2); }
+  .plan-row-top, .plan-row-bottom { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .plan-concepto { font-size:13px; word-break:break-word; }
+  .plan-dia { font-family:var(--mono); font-size:11px; color:var(--muted); margin-right:6px; }
+  .plan-monto { font-family:var(--mono); font-size:12px; font-weight:700; white-space:nowrap; }
+  .plan-sub, .plan-hint { font-size:11px; color:var(--muted); }
+  .plan-acciones { display:flex; gap:8px; white-space:nowrap; }
+  .plan-link { background:none; border:none; padding:0; font-size:11px; color:var(--muted); cursor:pointer; font-family:var(--body); }
+  .plan-link:hover { color:var(--text); text-decoration:underline; }
+  .plan-link-ok { color:var(--accent); }
+  .plan-link-del:hover { color:var(--red); }
+  .plan-row-btns { display:flex; gap:6px; }
+  .plan-row-btns .btn { font-size:11px; padding:5px 10px; }
+  .plan-vacio { padding:16px 12px; font-size:12px; color:var(--muted); }
+  .plan-col-total { display:flex; justify-content:space-between; padding:11px 14px; border-top:1px solid var(--border-bright); font-family:var(--mono); font-size:12px; font-weight:700; }
 </style>
 
 </head>
@@ -2248,15 +2281,9 @@
         <!-- FIN TABS -->
         <div class="context-tabs" style="margin-bottom:20px">
           <button class="ctx-tab active" onclick="setFinTab('movimientos', this)">Movimientos</button>
-          <button class="ctx-tab" onclick="setFinTab('pendientes', this)">Pendientes</button>
+          <button class="ctx-tab" onclick="setFinTab('proyeccion', this)">Previsión</button>
           <button class="ctx-tab" onclick="setFinTab('inversiones', this)">Inversiones</button>
           <button class="ctx-tab" onclick="setFinTab('flujo', this)">Resumen</button>
-          <button class="ctx-tab" onclick="setFinTab('proyeccion', this)">Previsión</button>
-        </div>
-
-        <!-- === PENDIENTES: por cobrar / por pagar === -->
-        <div id="fin-pendientes" style="display:none">
-          <div id="pendientesWrap"></div>
         </div>
 
         <!-- === FLUJO DE CAJA / RESUMEN === -->
@@ -2435,19 +2462,8 @@
 
         <!-- === PREVISIÓN === -->
         <div id="fin-proyeccion" style="display:none">
-          <div class="context-tabs" style="margin-bottom:16px">
-            <button class="ctx-tab active" onclick="setPrevisionTab('tablero', this)">Tablero 12 meses</button>
-            <button class="ctx-tab" onclick="setPrevisionTab('gastos', this)">Gastos fijos</button>
-            <button class="ctx-tab" onclick="setPrevisionTab('pagos', this)">Pagos programados</button>
-            <button class="ctx-tab" onclick="setPrevisionTab('ingresos', this)">Ingresos previstos</button>
-            <button class="ctx-tab" onclick="setPrevisionTab('escenarios', this)">Escenarios</button>
-          </div>
-
-          <div id="prev-tablero"></div>
-          <div id="prev-gastos" style="display:none"></div>
-          <div id="prev-pagos" style="display:none"></div>
-          <div id="prev-ingresos" style="display:none"></div>
-          <div id="prev-escenarios" style="display:none"></div>
+          <!-- Planilla mensual: Por cobrar | Pagos | Ingresos | Gastos -->
+          <div id="planillaWrap"></div>
         </div>
 
       </div>
@@ -4642,81 +4658,219 @@
   const pendMoney = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
   function pendMesActual() { return todayISO().slice(0, 7); }
 
-  function pendFormAlta(tipo) {
-    const ph = tipo === 'cobrar' ? 'Quién / concepto' : 'Concepto del pago';
-    return `<div class="pend-add">
-      <input class="form-input" id="pn_c_${tipo}" placeholder="${ph}" onkeydown="if(event.key==='Enter')pendAgregar('${tipo}')">
-      <input class="form-input" id="pn_m_${tipo}" type="number" min="0" step="any" placeholder="Monto" style="max-width:110px" onkeydown="if(event.key==='Enter')pendAgregar('${tipo}')">
-      <input class="form-input" id="pn_f_${tipo}" type="date" title="Fecha estimada (opcional)" style="max-width:140px">
-      <button class="btn btn-accent" style="padding:7px 12px" onclick="pendAgregar('${tipo}')">Agregar</button>
-    </div>`;
+  /* =========================================================
+     PREVISIÓN — planilla mensual en 4 columnas
+     Por cobrar | Pagos (por pagar) | Ingresos | Gastos
+     Por cobrar y Pagos son lo previsto (tabla pendientes_caja).
+     Ingresos y Gastos son lo real del mes (tabla movimientos).
+     Al marcar algo como cobrado / pagado se registra en Movimientos
+     con la fecha, el monto final y la categoría que se elijan.
+     Lo que no se cobró / pagó en su mes pasa al mes actual como atrasado.
+     ========================================================= */
+  let planMes = null;
+  let planConfirmId = null;
+
+  function planMesActivo() { return planMes || pendMesActual(); }
+  function planMesLabel(ym) { const p = ym.split('-'); return (MES_NOMBRE[p[1]] || p[1]) + ' ' + p[0]; }
+  function planCambiarMes(delta) {
+    const p = planMesActivo().split('-').map(Number);
+    const d = new Date(p[0], p[1] - 1 + delta, 1);
+    planMes = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    pendEditId = null; planConfirmId = null;
+    renderPlanilla();
+  }
+  function planMesHoy() { planMes = null; pendEditId = null; planConfirmId = null; renderPlanilla(); }
+
+  // Se ven los previstos del mes; en el mes actual también los atrasados de meses anteriores (y los sin fecha)
+  function planPendientesDelMes(tipo, ym) {
+    const actual = pendMesActual();
+    return DB.pendientes.filter(function (p) {
+      if (p.tipo !== tipo || p.estado !== 'pendiente') return false;
+      const pm = (p.fecha_estimada || '').slice(0, 7);
+      if (!pm || pm < actual) return ym === actual;
+      return pm === ym;
+    }).sort(function (a, b) { return (a.fecha_estimada || '9999').localeCompare(b.fecha_estimada || '9999'); });
   }
 
-  function pendFilaPendiente(p) {
+  function planPendienteDeMovimiento(movId) {
+    return DB.pendientes.find(function (p) { return p.movimiento_id === movId && p.estado === 'hecho'; });
+  }
+
+  function planFilaPrevista(p) {
     const hoy = todayISO();
+    const esCobro = p.tipo === 'cobrar';
+    const pm = (p.fecha_estimada || '').slice(0, 7);
+    const deOtroMes = pm && pm < pendMesActual();
     const atras = p.fecha_estimada && p.fecha_estimada < hoy;
     if (pendEditId === p.id) {
-      return `<tr><td><input class="form-input" id="pe_c_${p.id}" value="${escapeHtml(p.concepto)}" style="font-size:12px;padding:6px 8px"></td>
-        <td><input class="form-input" id="pe_m_${p.id}" type="number" step="any" value="${Number(p.monto)}" style="font-size:12px;padding:6px 8px;max-width:100px"></td>
-        <td><input class="form-input" id="pe_f_${p.id}" type="date" value="${p.fecha_estimada || ''}" style="font-size:12px;padding:6px 8px"></td>
-        <td style="white-space:nowrap;text-align:right"><button class="btn btn-accent" style="padding:4px 9px;font-size:11px" onclick="pendGuardarEdicion('${p.id}')">Guardar</button>
-        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px" onclick="pendEditId=null;renderPendientes()">Cancelar</button></td></tr>`;
+      return '<div class="plan-row plan-row-edit">' +
+        '<input class="form-input" id="pe_c_' + p.id + '" value="' + escapeHtml(p.concepto) + '">' +
+        '<div class="plan-row-inputs">' +
+          '<input class="form-input" id="pe_m_' + p.id + '" type="number" min="0" step="any" value="' + Number(p.monto) + '" title="Monto">' +
+          '<input class="form-input" id="pe_f_' + p.id + '" type="date" value="' + (p.fecha_estimada || '') + '" title="Fecha estimada">' +
+        '</div>' +
+        '<div class="plan-row-btns">' +
+          '<button class="btn btn-accent" data-id="' + p.id + '" onclick="pendGuardarEdicion(this.dataset.id)">Guardar</button>' +
+          '<button class="btn btn-ghost" onclick="pendEditId=null;renderPlanilla()">Cancelar</button>' +
+        '</div></div>';
     }
-    return `<tr>
-      <td>${escapeHtml(p.concepto)}</td>
-      <td style="text-align:right;font-family:var(--mono)">${pendMoney(p.monto)}</td>
-      <td style="font-family:var(--mono);font-size:11px;color:${atras ? 'var(--red)' : 'var(--muted)'}">${p.fecha_estimada ? fmtDate(p.fecha_estimada) + (atras ? ' · atrasado' : '') : ''}</td>
-      <td style="white-space:nowrap;text-align:right">
-        <button class="btn btn-accent" style="padding:4px 9px;font-size:11px" onclick="pendMarcarHecho('${p.id}')">${p.tipo === 'cobrar' ? 'Cobrado' : 'Pagado'}</button>
-        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px" onclick="pendEditId='${p.id}';renderPendientes()">Editar</button>
-        <button class="btn btn-ghost" style="padding:4px 9px;font-size:11px;color:var(--red)" onclick="pendEliminar('${p.id}')">Eliminar</button>
-      </td></tr>`;
+    if (planConfirmId === p.id) {
+      const kind = esCobro ? 'ingreso' : 'gasto';
+      return '<div class="plan-row plan-row-edit">' +
+        '<div class="plan-concepto">' + escapeHtml(p.concepto) + '</div>' +
+        '<div class="plan-hint">' + (esCobro ? 'Pasa a Ingresos: confirmá monto, día y categoría' : 'Pasa a Gastos: confirmá monto, día y categoría') + '</div>' +
+        '<div class="plan-row-inputs">' +
+          '<input class="form-input" id="pc_m_' + p.id + '" type="number" min="0" step="any" value="' + Number(p.monto) + '" title="Monto final">' +
+          '<input class="form-input" id="pc_f_' + p.id + '" type="date" value="' + hoy + '" title="Día en que impactó">' +
+        '</div>' +
+        '<select class="form-input" id="pc_c_' + p.id + '">' + finCatSelectOptions(kind, '') + '</select>' +
+        '<div class="plan-row-btns">' +
+          '<button class="btn btn-accent" data-id="' + p.id + '" onclick="planConfirmar(this.dataset.id)">Confirmar</button>' +
+          '<button class="btn btn-ghost" onclick="planConfirmId=null;renderPlanilla()">Cancelar</button>' +
+        '</div></div>';
+    }
+    let sub = p.fecha_estimada ? fmtDate(p.fecha_estimada) : 'Sin fecha';
+    if (deOtroMes) sub += ' · atrasado (de ' + planMesLabel(pm) + ')';
+    else if (atras) sub += ' · atrasado';
+    return '<div class="plan-row">' +
+      '<div class="plan-row-top">' +
+        '<div class="plan-concepto">' + escapeHtml(p.concepto) + '</div>' +
+        '<div class="plan-monto">' + pendMoney(p.monto) + '</div>' +
+      '</div>' +
+      '<div class="plan-row-bottom">' +
+        '<span class="plan-sub" style="color:' + (atras ? 'var(--red)' : 'var(--muted)') + '">' + sub + '</span>' +
+        '<span class="plan-acciones">' +
+          '<button class="plan-link plan-link-ok" data-id="' + p.id + '" onclick="planConfirmId=this.dataset.id;pendEditId=null;renderPlanilla()">' + (esCobro ? 'Cobrado' : 'Pagado') + '</button>' +
+          '<button class="plan-link" data-id="' + p.id + '" onclick="pendEditId=this.dataset.id;planConfirmId=null;renderPlanilla()">Editar</button>' +
+          '<button class="plan-link plan-link-del" data-id="' + p.id + '" onclick="pendEliminar(this.dataset.id)">Eliminar</button>' +
+        '</span>' +
+      '</div></div>';
   }
 
-  function pendFilaHecha(p) {
-    return `<tr>
-      <td>${escapeHtml(p.concepto)}</td>
-      <td style="text-align:right;font-family:var(--mono)">${pendMoney(p.monto)}</td>
-      <td style="font-family:var(--mono);font-size:11px;color:var(--muted)">${fmtDate(p.fecha_real)}</td>
-      <td style="text-align:right"><button class="btn btn-ghost" style="padding:4px 9px;font-size:11px" onclick="pendDeshacer('${p.id}')">Deshacer</button></td></tr>`;
+  function planFilaReal(m) {
+    const tInfo = movTipoInfo(m.tipo);
+    const pend = planPendienteDeMovimiento(m.id);
+    const f = String(m.fecha || '');
+    const dia = /^\d{4}-\d{2}-\d{2}/.test(f) ? f.slice(8, 10) + '/' + f.slice(5, 7) : f;
+    return '<div class="plan-row">' +
+      '<div class="plan-row-top">' +
+        '<div class="plan-concepto"><span class="plan-dia">' + escapeHtml(dia) + '</span>' + escapeHtml(m.description || '') + '</div>' +
+        '<div class="plan-monto">' + pendMoney(Math.abs(Number(m.monto) || 0)) + '</div>' +
+      '</div>' +
+      '<div class="plan-row-bottom">' +
+        '<span class="plan-sub">' + escapeHtml(m.cat || '') + (m.tipo === 'inversion' ? ' · <span style="color:' + tInfo.color + '">' + tInfo.label + '</span>' : '') + '</span>' +
+        (pend ? '<span class="plan-acciones"><button class="plan-link" data-id="' + pend.id + '" onclick="pendDeshacer(this.dataset.id)" title="Vuelve a la columna de previstos y borra el movimiento">Deshacer</button></span>' : '') +
+      '</div></div>';
   }
 
-  function pendBloque(titulo, tipo, lista, hecha, color) {
-    const total = lista.reduce((s, p) => s + (Number(p.monto) || 0), 0);
-    const filas = lista.map(hecha ? pendFilaHecha : pendFilaPendiente).join('') ||
-      `<tr><td colspan="4" style="color:var(--muted);font-size:12px;padding:14px 8px">${hecha ? 'Nada registrado este mes' : 'Nada pendiente'}</td></tr>`;
-    return `<div class="card" style="padding:14px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-        <div style="font-weight:700">${titulo}</div>
-        <div style="font-family:var(--mono);font-weight:700;color:${color}">${pendMoney(total)}</div>
-      </div>
-      ${hecha ? '' : pendFormAlta(tipo)}
-      <table class="mov-table" style="width:100%;margin-top:8px"><thead><tr><th style="text-align:left">${hecha ? 'Concepto' : 'Concepto'}</th><th style="text-align:right">Monto</th><th style="text-align:left">${hecha ? 'Fecha' : 'Fecha estimada'}</th><th></th></tr></thead><tbody>${filas}</tbody></table>
-    </div>`;
+  function planFormAlta(tipo, ym) {
+    const fechaDef = ym === pendMesActual() ? todayISO() : ym + '-01';
+    return '<div class="plan-alta">' +
+      '<input class="form-input" id="pn_c_' + tipo + '" data-tipo="' + tipo + '" placeholder="' + (tipo === 'cobrar' ? 'Quién / concepto' : 'Concepto del pago') + '" onkeydown="if(event.keyCode===13)pendAgregar(this.dataset.tipo)">' +
+      '<div class="plan-row-inputs">' +
+        '<input class="form-input" id="pn_m_' + tipo + '" data-tipo="' + tipo + '" type="number" min="0" step="any" placeholder="Monto" onkeydown="if(event.keyCode===13)pendAgregar(this.dataset.tipo)">' +
+        '<input class="form-input" id="pn_f_' + tipo + '" type="date" value="' + fechaDef + '" title="Fecha estimada">' +
+      '</div>' +
+      '<button class="btn btn-accent plan-alta-btn" data-tipo="' + tipo + '" onclick="pendAgregar(this.dataset.tipo)">Agregar</button>' +
+    '</div>';
   }
 
-  function renderPendientes() {
-    const wrap = document.getElementById('pendientesWrap');
+  function planBotonReal(tipoModal, texto) {
+    return '<div class="plan-alta"><button class="btn btn-ghost plan-alta-btn" data-tipo="' + tipoModal + '" onclick="openModal(this.dataset.tipo)">' + texto + '</button></div>';
+  }
+
+  function planColumna(titulo, color, alta, filas, vacio, total) {
+    return '<div class="plan-col">' +
+      '<div class="plan-col-head" style="border-top-color:' + color + '">' + titulo + '</div>' +
+      alta +
+      '<div class="plan-col-body">' + (filas || '<div class="plan-vacio">' + vacio + '</div>') + '</div>' +
+      '<div class="plan-col-total"><span>TOTAL</span><span style="color:' + color + '">' + pendMoney(total) + '</span></div>' +
+    '</div>';
+  }
+
+  function planResumenItem(label, valor, color, destacado) {
+    return '<div class="mov-total-item"' + (destacado ? ' style="border-left:2px solid var(--accent);padding-left:16px"' : '') + '>' +
+      '<span style="color:' + (destacado ? 'var(--text);font-weight:600' : 'var(--muted)') + '">' + label + '</span>' +
+      '<span style="color:' + color + ';font-family:var(--mono);font-weight:700' + (destacado ? ';font-size:16px' : '') + '">' + valor + '</span></div>';
+  }
+
+  function planFirmado(n) { return (n >= 0 ? '+' : '-') + pendMoney(Math.abs(n)); }
+
+  function renderPlanilla() {
+    const wrap = document.getElementById('planillaWrap');
     if (!wrap) return;
-    const mes = pendMesActual();
-    const porFecha = (a, b) => (a.fecha_estimada || '9999').localeCompare(b.fecha_estimada || '9999');
-    const cobrar = DB.pendientes.filter(p => p.tipo === 'cobrar' && p.estado === 'pendiente').sort(porFecha);
-    const pagar = DB.pendientes.filter(p => p.tipo === 'pagar' && p.estado === 'pendiente').sort(porFecha);
-    const cobrados = DB.pendientes.filter(p => p.tipo === 'cobrar' && p.estado === 'hecho' && (p.fecha_real || '').slice(0, 7) === mes).sort((a, b) => (b.fecha_real || '').localeCompare(a.fecha_real || ''));
-    const pagados = DB.pendientes.filter(p => p.tipo === 'pagar' && p.estado === 'hecho' && (p.fecha_real || '').slice(0, 7) === mes).sort((a, b) => (b.fecha_real || '').localeCompare(a.fecha_real || ''));
-    const tc = cobrar.reduce((s, p) => s + Number(p.monto || 0), 0), tp = pagar.reduce((s, p) => s + Number(p.monto || 0), 0);
-    wrap.innerHTML = `
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:var(--muted)">
-        <span>Por cobrar <b style="color:var(--green);font-family:var(--mono)">${pendMoney(tc)}</b></span>
-        <span>Por pagar <b style="color:var(--red);font-family:var(--mono)">${pendMoney(tp)}</b></span>
-        <span>Diferencia <b style="font-family:var(--mono);color:${tc - tp >= 0 ? 'var(--green)' : 'var(--red)'}">${tc - tp >= 0 ? '+' : '-'}${pendMoney(Math.abs(tc - tp))}</b></span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px">
-        ${pendBloque('Por cobrar', 'cobrar', cobrar, false, 'var(--green)')}
-        ${pendBloque('Por pagar', 'pagar', pagar, false, 'var(--red)')}
-        ${pendBloque('Ingresos cobrados (este mes)', 'cobrar', cobrados, true, 'var(--green)')}
-        ${pendBloque('Pagos realizados (este mes)', 'pagar', pagados, true, 'var(--red)')}
-      </div>`;
+    const ym = planMesActivo();
+    const actual = pendMesActual();
+    const cobrar = planPendientesDelMes('cobrar', ym);
+    const pagar = planPendientesDelMes('pagar', ym);
+    const delMes = DB.movimientos.filter(function (m) { return movMonthKey(m.fecha) === ym; })
+      .sort(function (a, b) { return movSortKey(a.fecha).localeCompare(movSortKey(b.fecha)); });
+    const ingresos = delMes.filter(function (m) { return m.tipo === 'ingreso'; });
+    const gastos = delMes.filter(function (m) { return m.tipo === 'egreso' || m.tipo === 'inversion'; });
+    const suma = function (arr) { return arr.reduce(function (s, x) { return s + Math.abs(Number(x.monto) || 0); }, 0); };
+    const tCob = suma(cobrar), tPag = suma(pagar), tIng = suma(ingresos), tGas = suma(gastos);
+    const saldoInicial = DB.movimientos.filter(function (m) { return m.fecha && m.fecha.includes('-') && m.fecha.slice(0, 7) < ym; })
+      .reduce(function (s, m) { return s + (Number(m.monto) || 0); }, 0);
+    const saldoReal = saldoInicial + delMes.reduce(function (s, m) { return s + (Number(m.monto) || 0); }, 0);
+    const proyeccion = saldoReal + tCob - tPag;
+    const esPasado = ym < actual;
+
+    wrap.innerHTML =
+      '<div class="plan-nav">' +
+        '<button class="btn btn-ghost" onclick="planCambiarMes(-1)">Mes anterior</button>' +
+        '<div class="plan-mes">' + planMesLabel(ym) + '</div>' +
+        '<button class="btn btn-ghost" onclick="planCambiarMes(1)">Mes siguiente</button>' +
+        (ym === actual ? '' : '<button class="btn btn-ghost" onclick="planMesHoy()">Volver al mes actual</button>') +
+      '</div>' +
+      '<div class="mov-totals plan-resumen">' +
+        planResumenItem('Saldo inicial', planFirmado(saldoInicial), saldoInicial >= 0 ? 'var(--text)' : 'var(--red)') +
+        planResumenItem('Por cobrar', '+' + pendMoney(tCob), 'var(--green)') +
+        planResumenItem('Por pagar', '-' + pendMoney(tPag), 'var(--red)') +
+        planResumenItem('Ingresos', '+' + pendMoney(tIng), 'var(--green)') +
+        planResumenItem('Gastos', '-' + pendMoney(tGas), 'var(--red)') +
+        planResumenItem('Saldo real', planFirmado(saldoReal), saldoReal >= 0 ? 'var(--text)' : 'var(--red)') +
+        planResumenItem(esPasado ? 'Saldo al cierre' : 'Proyección al cierre', planFirmado(proyeccion), proyeccion >= 0 ? 'var(--accent)' : 'var(--red)', true) +
+      '</div>' +
+      '<div class="plan-grid">' +
+        planColumna('Por cobrar', 'var(--green)', planFormAlta('cobrar', ym), cobrar.map(planFilaPrevista).join(''),
+          esPasado ? 'Lo que quedó sin cobrar pasó al mes actual.' : 'Nada por cobrar este mes.', tCob) +
+        planColumna('Pagos', 'var(--red)', planFormAlta('pagar', ym), pagar.map(planFilaPrevista).join(''),
+          esPasado ? 'Lo que quedó sin pagar pasó al mes actual.' : 'Nada por pagar este mes.', tPag) +
+        planColumna('Ingresos', 'var(--green)', planBotonReal('Ingreso', '+ Cargar ingreso'), ingresos.map(planFilaReal).join(''),
+          'Sin ingresos registrados en el mes.', tIng) +
+        planColumna('Gastos', 'var(--red)', planBotonReal('Gasto', '+ Cargar gasto'), gastos.map(planFilaReal).join(''),
+          'Sin gastos registrados en el mes.', tGas) +
+      '</div>';
+  }
+
+  // Compatibilidad: todo lo que antes refrescaba Pendientes ahora refresca la planilla
+  function renderPendientes() { renderPlanilla(); }
+
+  // Pasa un previsto a Movimientos (Ingresos / Gastos) con el monto, día y categoría confirmados
+  async function planConfirmar(id) {
+    const p = DB.pendientes.find(function (x) { return x.id === id; });
+    if (!p || p.estado === 'hecho') return;
+    const esIng = p.tipo === 'cobrar';
+    const inputMonto = document.getElementById('pc_m_' + id);
+    const monto = Math.abs(Number(inputMonto ? inputMonto.value : 0));
+    const fecha = val('pc_f_' + id) || todayISO();
+    const cat = val('pc_c_' + id) || (esIng ? 'Otros ingresos' : 'Otros');
+    if (!(monto > 0)) { alert('Poné un monto mayor a cero.'); return; }
+    const signed = esIng ? monto : -monto;
+    try {
+      const res = await supabaseClient.from('movimientos').insert([{
+        fecha: fecha, description: p.concepto, cat: cat, tipo: esIng ? 'ingreso' : 'egreso',
+        monto: signed, saldo: saldoCajaActual() + signed, project_id: null
+      }]).select();
+      if (res.error) throw res.error;
+      const mov = res.data[0];
+      DB.movimientos.unshift(mov);
+      const res2 = await supabaseClient.from('pendientes_caja').update({ estado: 'hecho', fecha_real: fecha, movimiento_id: mov.id }).eq('id', id);
+      if (res2.error) throw res2.error;
+      Object.assign(p, { estado: 'hecho', fecha_real: fecha, movimiento_id: mov.id });
+      planConfirmId = null;
+      renderPlanilla(); renderMovimientos(); renderHome();
+    } catch (e) { alert('Error registrando: ' + e.message); }
   }
 
   async function pendAgregar(tipo) {
@@ -4810,7 +4964,7 @@
     if (tab === 'movimientos') renderMovimientos();
     if (tab === 'pendientes') renderPendientes();
     if (tab === 'inversiones') renderInversiones();
-    if (tab === 'proyeccion') setPrevisionTab('tablero');
+    if (tab === 'proyeccion') renderPlanilla();
   }
 
   const MES_ABBR = { '01':'Ene','02':'Feb','03':'Mar','04':'Abr','05':'May','06':'Jun','07':'Jul','08':'Ago','09':'Sep','10':'Oct','11':'Nov','12':'Dic' };
