@@ -1828,6 +1828,69 @@
   .plan-row-btns .btn { font-size:11px; padding:5px 10px; }
   .plan-vacio { padding:16px 12px; font-size:12px; color:var(--muted); }
   .plan-col-total { display:flex; justify-content:space-between; padding:11px 14px; border-top:1px solid var(--border-bright); font-family:var(--mono); font-size:12px; font-weight:700; }
+
+  /* Alimentación */
+  .alim-nav { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .alim-nav .btn { font-size:12px; padding:7px 12px; }
+  .alim-nav-label { font-family:var(--display); font-weight:700; font-size:16px; }
+  .alim-aviso { font-size:12px; padding:9px 12px; border-radius:8px; background:var(--surface2); border:1px solid var(--border); margin-bottom:12px; }
+  .alim-aviso-alerta { border-color:var(--red); color:var(--red); }
+  .alim-ayuda { font-size:11px; color:var(--muted); margin:10px 0; line-height:1.5; }
+  .alim-tabla-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+  .alim-tabla { width:100%; min-width:900px; border-collapse:collapse; table-layout:fixed; }
+  .alim-tabla th, .alim-tabla td { border-bottom:1px solid var(--border); border-left:1px solid var(--border); padding:8px; vertical-align:top; text-align:left; }
+  .alim-tabla thead th { background:var(--surface2); }
+  .alim-tabla th.alim-momento { width:82px; font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); border-left:none; }
+  .alim-tabla .alim-hoy { background:rgba(200,245,66,0.05); }
+  .alim-dia { font-weight:700; font-size:12px; }
+  .alim-fecha { font-family:var(--mono); font-size:10px; color:var(--muted); }
+  .alim-evs { margin-top:6px; display:flex; flex-direction:column; gap:3px; align-items:flex-start; }
+  .alim-ev { font-size:10px; font-weight:400; padding:2px 6px; border-radius:5px; background:rgba(250,156,92,0.12); color:var(--accent5); }
+  .alim-celda { cursor:pointer; border-radius:6px; padding:4px; min-height:42px; }
+  .alim-celda:hover { background:var(--surface2); }
+  .alim-modo-libre .alim-plato, .alim-modo-vianda .alim-plato { color:var(--accent4); }
+  .alim-plato { font-size:12px; line-height:1.35; }
+  .alim-prot { font-family:var(--mono); font-size:10px; color:var(--green); margin-top:3px; }
+  .alim-nota { font-size:10px; color:var(--muted); }
+  .alim-marca { font-size:10px; color:var(--accent5); margin-top:3px; }
+  .alim-edit { display:flex; flex-direction:column; gap:5px; }
+  .alim-edit .form-input { font-size:11px; padding:5px 6px; }
+  .alim-edit-btns { display:flex; flex-direction:column; gap:4px; }
+  .alim-edit-btns .btn, .alim-btn-sm { font-size:11px; padding:5px 9px; }
+  .alim-pie td { background:var(--surface2); }
+  .alim-pills { display:flex; flex-wrap:wrap; gap:3px; }
+  .alim-pill { font-size:9px; padding:2px 5px; border-radius:4px; border:1px solid var(--border-bright); color:var(--muted); opacity:0.55; }
+  .alim-pill.on { border-color:var(--green); color:var(--green); opacity:1; }
+  .alim-bloque { margin-bottom:12px; }
+  .alim-bloque-tit { font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; }
+  .alim-form-fila { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .alim-form-fila .form-input { font-size:12px; padding:7px 9px; flex:1; min-width:120px; }
+  .alim-form-fila .btn { font-size:12px; padding:7px 12px; }
+  .alim-misemana { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px; font-size:12px; color:var(--muted); }
+  .alim-misemana .form-input { font-size:12px; padding:6px 8px; max-width:160px; }
+  .alim-misemana .btn { font-size:12px; padding:6px 10px; }
+  .alim-preps { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+  .alim-prep { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .alim-prep-tit { font-weight:700; font-size:13px; margin-bottom:6px; }
+  .alim-prep-dato { font-size:11px; color:var(--muted); margin-top:3px; line-height:1.45; }
+  .alim-compras { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px; margin-bottom:12px; align-items:start; }
+  .alim-seccion { padding:14px; }
+  .alim-item { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .alim-item:last-child { border-bottom:none; }
+  .alim-item label { display:flex; gap:8px; align-items:center; cursor:pointer; }
+  .alim-item.hecho label { color:var(--muted); text-decoration:line-through; }
+  .alim-item-der { white-space:nowrap; display:flex; gap:6px; align-items:center; }
+  .alim-qty { font-family:var(--mono); font-size:12px; }
+  .alim-qty-in { width:80px; font-size:12px; padding:4px 6px; }
+  .alim-platos { display:flex; flex-direction:column; gap:6px; }
+  .alim-plato-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+  .alim-plato-cab { display:flex; justify-content:space-between; gap:10px; padding:10px 12px; cursor:pointer; font-size:13px; }
+  .alim-plato-cab:hover { background:var(--surface2); }
+  .alim-ings { padding:4px 12px 12px; }
+  .alim-ing { display:flex; gap:10px; align-items:center; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid var(--border); }
+  .alim-ing-num { font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:auto; }
+  .alim-vacio { max-width:640px; }
+  .alim-home-fila { display:flex; justify-content:space-between; gap:10px; font-size:12px; padding:5px 0; border-bottom:1px solid var(--border); }
 </style>
 
 </head>
@@ -1903,6 +1966,9 @@
       <div class="nav-label">Personal</div>
       <div class="nav-item" onclick="setPanel('finance')">
         Finanzas
+      </div>
+      <div class="nav-item" onclick="setPanel('alimentacion')">
+        Alimentación
       </div>
       <div class="nav-item" onclick="setPanel('habits')">
         Hábitos
@@ -2018,6 +2084,18 @@
                 <div class="section-link" onclick="setPanel('todos')">Ver todas</div>
               </div>
               <div id="homeUrgentTasks"></div>
+            </div>
+
+            <!-- ALIMENTACIÓN — hoy se come (informativo) -->
+            <div class="card">
+              <div class="section-header">
+                <div class="section-title">
+                  <div class="section-dot" style="background:var(--green)"></div>
+                  Hoy se come
+                </div>
+                <div class="section-link" onclick="setPanel('alimentacion')">Ver menú</div>
+              </div>
+              <div id="homeAlimentacion"></div>
             </div>
 
             <!-- INVERSIONES REAL — resumen rápido -->
@@ -2478,6 +2556,17 @@
         <div id="contactDetailWrap" style="margin-top:16px"></div>
       </div>
 
+      <!-- ALIMENTACIÓN PANEL -->
+      <div class="panel" id="panel-alimentacion">
+        <div class="context-tabs" id="alimTabs" style="margin-bottom:16px">
+          <button class="ctx-tab active" data-tab="menu" onclick="setAlimTab('menu')">Menú</button>
+          <button class="ctx-tab" data-tab="freezer" onclick="setAlimTab('freezer')">Freezer</button>
+          <button class="ctx-tab" data-tab="compras" onclick="setAlimTab('compras')">Compras</button>
+          <button class="ctx-tab" data-tab="proteinas" onclick="setAlimTab('proteinas')">Proteínas</button>
+        </div>
+        <div id="alimWrap"></div>
+      </div>
+
       <!-- HABITS PANEL -->
       <div class="panel" id="panel-habits">
 
@@ -2675,6 +2764,7 @@
       DB.ayudaMemoria = memoRes.data || [];
       DB.planner = plannerRes.data || [];
       DB.pendientes = pendRes.data || [];
+      await loadAlimentacion();
       console.log('Datos cargados desde Supabase:', DB);
     } catch (error) {
       console.error('Error cargando datos:', error);
@@ -3044,11 +3134,11 @@
   /* =========================================================
      NAVEGACIÓN DE PANELES
      ========================================================= */
-  const panels = ['home','inbox','calendar','week','tasks','todos','shows','faculty','contacts','orgs','artists','finance','habits','goals','docs','notes','settings'];
+  const panels = ['home','inbox','calendar','week','tasks','todos','shows','faculty','contacts','orgs','artists','finance','alimentacion','habits','goals','docs','notes','settings'];
   const panelTitles = {
     home: 'Inicio', inbox: 'Bandeja de entrada', calendar: 'Calendario', week: 'Mi semana', tasks: 'Proyectos', todos: 'Tareas',
     shows: 'Shows y eventos', faculty: 'Facultad', contacts: 'Contactos', orgs: 'Organizaciones', artists: 'Artistas',
-    finance: 'Finanzas', habits: 'Hábitos', goals: 'Objetivos', docs: 'Documentos', notes: 'Notas', settings: 'Configuración'
+    finance: 'Finanzas', alimentacion: 'Alimentación', habits: 'Hábitos', goals: 'Objetivos', docs: 'Documentos', notes: 'Notas', settings: 'Configuración'
   };
 
   function setPanel(id) {
@@ -3064,6 +3154,7 @@
     if (id === 'week')    renderPlanner();
     if (id === 'finance') renderMovimientos();
     if (id === 'habits')  renderHabitTracker();
+    if (id === 'alimentacion') renderAlimentacion();
     if (id === 'inbox')   renderInbox();
     if (id === 'tasks')   renderProjects();
     if (id === 'todos')   renderAllTasks();
@@ -4607,6 +4698,8 @@
       }
     }
 
+    renderHomeAlimentacion();
+
     const previsionEl = document.getElementById('homePrevision');
     if (previsionEl) {
       if (!DB.gastosFijos.length) {
@@ -4657,6 +4750,639 @@
   let pendEditId = null;
   const pendMoney = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
   function pendMesActual() { return todayISO().slice(0, 7); }
+
+
+  /* =========================================================
+     ALIMENTACIÓN — menú semanal, freezer, compras y proteína.
+     Comer es Vida: no crea tareas, no bloquea horarios ni sigue
+     cumplimiento. Lo único que toca fuera del módulo son los botones
+     explícitos "Agregar a Mi semana" (planificador_semanal).
+     Tablas: alimentos, comidas, comida_ingredientes, plantilla_menu,
+     menu_semana (excepciones por fecha), freezer_stock, compras_lista,
+     config_alimentacion. Semilla: RPC alimentacion_importar_plan_inicial.
+     ========================================================= */
+  const ALIM_SECCIONES = [['carniceria','Carnicería'],['pescaderia','Pescadería'],['verduleria','Verdulería'],['frutas','Frutas'],['huevos_lacteos','Huevos y lácteos'],['almacen','Almacén']];
+  const ALIM_GRUPOS = ['verdura','carne','pollo','pescado','fruta','huevo','cereal'];
+  const ALIM_GRUPO_LABEL = { verdura:'Verdura', carne:'Carne', pollo:'Pollo', pescado:'Pescado', fruta:'Fruta', huevo:'Huevo', cereal:'Cereal', lacteo:'Lácteo', otro:'Otro' };
+  const ALIM_DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  const ALIM_MOMENTOS = [['almuerzo','Almuerzo'],['cena','Cena']];
+  let alimTab = 'menu';
+  let alimSemana = null;
+  let alimEdit = null;
+  let alimComprasPeriodo = 'semanal';
+  let alimQtyEdit = null;
+  let alimPlatoAbierto = null;
+
+  async function loadAlimentacion() {
+    try {
+      const res = await Promise.all([
+        supabaseClient.from('alimentos').select('*').order('nombre'),
+        supabaseClient.from('comidas').select('*').order('nombre'),
+        supabaseClient.from('comida_ingredientes').select('*').order('created_at'),
+        supabaseClient.from('plantilla_menu').select('*'),
+        supabaseClient.from('menu_semana').select('*'),
+        supabaseClient.from('freezer_stock').select('*').order('fecha_elaboracion'),
+        supabaseClient.from('compras_lista').select('*'),
+        supabaseClient.from('config_alimentacion').select('*').order('created_at').limit(1)
+      ]);
+      const conError = res.find(function (r) { return r.error; });
+      if (conError) throw conError.error;
+      DB.alim = { alimentos: res[0].data || [], comidas: res[1].data || [], ingredientes: res[2].data || [], plantilla: res[3].data || [], menu: res[4].data || [],
+        freezer: res[5].data || [], compras: res[6].data || [], config: (res[7].data || [])[0] || null };
+    } catch (e) {
+      console.error('Error cargando Alimentación:', e);
+      DB.alim = { error: e.message || String(e) };
+    }
+  }
+
+  function alimListo() { return DB.alim && !DB.alim.error; }
+  function alimHayPlan() { return alimListo() && (DB.alim.comidas.length > 0 || DB.alim.plantilla.length > 0); }
+  function alimById(id) { return DB.alim.alimentos.find(function (a) { return a.id === id; }); }
+  function alimComida(id) { return id ? DB.alim.comidas.find(function (c) { return c.id === id; }) : null; }
+  function alimIngredientes(comidaId) { return DB.alim.ingredientes.filter(function (i) { return i.comida_id === comidaId; }); }
+  function alimNum(n) { return Number(n || 0).toLocaleString('es-AR', { maximumFractionDigits: 2 }); }
+  function alimG(n) { return Math.round(Number(n) || 0) + ' g'; }
+  function alimProteina(comidaId) {
+    const ings = alimIngredientes(comidaId);
+    if (!ings.length) return null;
+    return ings.reduce(function (s, i) { const a = alimById(i.alimento_id); return s + (a ? (Number(i.gramos) || 0) * (Number(a.prot_100g) || 0) / 100 : 0); }, 0);
+  }
+  function alimGrupos(comidaId) {
+    const set = {};
+    alimIngredientes(comidaId).forEach(function (i) { const a = alimById(i.alimento_id); if (a) set[a.grupo] = true; });
+    return set;
+  }
+  function alimDiaSemana(iso) { return ((new Date(iso + 'T00:00:00').getDay() + 6) % 7) + 1; }
+  function alimLunes(iso) { return addDays(iso, -(alimDiaSemana(iso) - 1)); }
+  function alimDdMm(iso) { return iso.slice(8, 10) + '/' + iso.slice(5, 7); }
+  function alimSumarMeses(iso, meses) {
+    const d = new Date(iso + 'T00:00:00');
+    const enteros = Math.floor(meses), dias = Math.round((meses - enteros) * 30);
+    d.setMonth(d.getMonth() + enteros); d.setDate(d.getDate() + dias);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function alimDiasEntre(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+
+  // Slot de una fecha: excepción de menu_semana si existe; si no, la plantilla
+  function alimSlot(fecha, momento) {
+    const exc = DB.alim.menu.find(function (m) { return m.fecha === fecha && m.momento === momento; });
+    if (exc) return { fecha: fecha, momento: momento, comida_id: exc.comida_id, modo: exc.modo, nota: exc.nota, excepcion: true };
+    const dia = alimDiaSemana(fecha);
+    const p = DB.alim.plantilla.find(function (x) { return x.dia_semana === dia && x.momento === momento; });
+    return { fecha: fecha, momento: momento, comida_id: p ? p.comida_id : null, modo: p ? p.modo : 'libre', nota: null, excepcion: false };
+  }
+  function alimProteinaDia(fecha) {
+    let total = 0, conDato = false, sinDato = 0;
+    ALIM_MOMENTOS.forEach(function (m) {
+      const s = alimSlot(fecha, m[0]);
+      const p = s.comida_id ? alimProteina(s.comida_id) : null;
+      if (p === null) sinDato++; else { total += p; conDato = true; }
+    });
+    return { total: total, conDato: conDato, sinDato: sinDato };
+  }
+  function alimViandas7() {
+    const hoy = todayISO();
+    let necesarias = 0;
+    for (let i = 0; i < 7; i++) {
+      const f = addDays(hoy, i);
+      ALIM_MOMENTOS.forEach(function (m) { const s = alimSlot(f, m[0]); if (s.modo === 'libre' || s.modo === 'vianda') necesarias++; });
+    }
+    const enFreezer = DB.alim.freezer.reduce(function (s, x) { return s + (Number(x.porciones_restantes) || 0); }, 0);
+    return { necesarias: necesarias, enFreezer: enFreezer };
+  }
+  function alimViandasHtml() {
+    const v = alimViandas7();
+    const falta = v.enFreezer < v.necesarias;
+    return '<div class="alim-aviso' + (falta ? ' alim-aviso-alerta' : '') + '">Viandas necesarias próximos 7 días: <b>' + v.necesarias + '</b>. En freezer: <b>' + v.enFreezer + '</b>.' +
+      (falta ? ' Faltan ' + (v.necesarias - v.enFreezer) + '.' : '') + '</div>';
+  }
+  function alimEventosDia(fecha) {
+    return getAllEvents().filter(function (e) { return e.date === fecha && (e.type === 'show' || e.type === 'personal'); });
+  }
+  function alimNombreSlot(s) {
+    const c = alimComida(s.comida_id);
+    if (s.modo === 'libre') return c ? 'Libre · ' + c.nombre : 'Libre';
+    if (s.modo === 'vianda') return c ? 'Vianda: ' + c.nombre : 'Vianda del freezer';
+    return c ? c.nombre : 'Sin plato';
+  }
+  function alimOpcionesComidas(sel) {
+    const grupos = [['almuerzo','Almuerzos'],['cena','Cenas'],['vianda','Viandas del freezer']];
+    return '<option value="">Sin plato</option>' + grupos.map(function (gr) {
+      const items = DB.alim.comidas.filter(function (c) { return c.tipo === gr[0]; });
+      if (!items.length) return '';
+      return '<optgroup label="' + gr[1] + '">' + items.map(function (c) {
+        return '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>' + escapeHtml(c.nombre) + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+  }
+
+  // ---------- Render principal ----------
+  function setAlimTab(tab) { alimTab = tab; alimEdit = null; alimQtyEdit = null; renderAlimentacion(); }
+
+  function renderAlimentacion() {
+    const wrap = document.getElementById('alimWrap');
+    if (!wrap) return;
+    document.querySelectorAll('#alimTabs .ctx-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === alimTab); });
+    if (!DB.alim) { wrap.innerHTML = '<div class="empty-state"><div class="empty-desc">Cargando...</div></div>'; return; }
+    if (DB.alim.error) {
+      wrap.innerHTML = '<div class="card"><div class="empty-desc">No se pudo cargar Alimentación: ' + escapeHtml(DB.alim.error) + '</div>' +
+        '<button class="btn btn-ghost" style="margin-top:10px" onclick="alimRecargar()">Reintentar</button></div>';
+      return;
+    }
+    if (!alimHayPlan()) {
+      wrap.innerHTML = '<div class="card alim-vacio">' +
+        '<div class="empty-title">Todavía no hay un plan de comidas cargado</div>' +
+        '<div class="empty-desc">El plan inicial trae tu semana tipo (lunes a viernes almuerzo y cena, sábado y domingo libres), las 6 preparaciones para el freezer y el catálogo de la lista de compras con las cantidades de tu planilla. Se importa una sola vez; después todo se edita desde acá.</div>' +
+        '<button class="btn btn-accent" style="margin-top:14px" onclick="alimImportarPlan()">Importar plan inicial</button></div>';
+      return;
+    }
+    if (alimTab === 'freezer') wrap.innerHTML = alimHtmlFreezer();
+    else if (alimTab === 'compras') wrap.innerHTML = alimHtmlCompras();
+    else if (alimTab === 'proteinas') wrap.innerHTML = alimHtmlProteinas();
+    else wrap.innerHTML = alimHtmlMenu();
+  }
+
+  async function alimRecargar() { await loadAlimentacion(); renderAlimentacion(); renderHomeAlimentacion(); }
+
+  async function alimImportarPlan() {
+    try {
+      const r = await supabaseClient.rpc('alimentacion_importar_plan_inicial');
+      if (r.error) throw r.error;
+      if (r.data && r.data.ok === false) { alert(r.data.motivo); return; }
+      await alimRecargar();
+    } catch (e) { alert('Error importando el plan: ' + e.message); }
+  }
+
+  // ---------- Menú ----------
+  function alimCambiarSemana(delta) {
+    const base = alimSemana || alimLunes(todayISO());
+    alimSemana = delta === 0 ? null : addDays(base, delta * 7);
+    alimEdit = null; renderAlimentacion();
+  }
+
+  function alimSemanaNav() {
+    const lunes = alimSemana || alimLunes(todayISO());
+    return '<div class="alim-nav">' +
+      '<button class="btn btn-ghost" onclick="alimCambiarSemana(-1)">Semana anterior</button>' +
+      '<div class="alim-nav-label">Semana del ' + alimDdMm(lunes) + ' al ' + fmtDate(addDays(lunes, 6)) + '</div>' +
+      '<button class="btn btn-ghost" onclick="alimCambiarSemana(1)">Semana siguiente</button>' +
+      (alimSemana ? '<button class="btn btn-ghost" onclick="alimCambiarSemana(0)">Esta semana</button>' : '') +
+    '</div>';
+  }
+
+  function alimCelda(s) {
+    const key = s.fecha + '|' + s.momento;
+    const sufijo = s.fecha + '_' + s.momento;
+    if (alimEdit === key) {
+      return '<div class="alim-edit">' +
+        '<select class="form-input" id="alim_c_' + sufijo + '">' + alimOpcionesComidas(s.comida_id) + '</select>' +
+        '<select class="form-input" id="alim_m_' + sufijo + '">' +
+          [['plan','Plan'],['libre','Libre (como afuera)'],['vianda','Vianda del freezer']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === s.modo ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+        '</select>' +
+        '<input class="form-input" id="alim_n_' + sufijo + '" placeholder="Nota (opcional)" value="' + escapeHtml(s.nota || '') + '">' +
+        '<div class="alim-edit-btns">' +
+          '<button class="btn btn-accent" data-f="' + s.fecha + '" data-m="' + s.momento + '" onclick="alimGuardarSlot(this.dataset.f, this.dataset.m, \'dia\')">Solo este día</button>' +
+          '<button class="btn btn-ghost" data-f="' + s.fecha + '" data-m="' + s.momento + '" onclick="alimGuardarSlot(this.dataset.f, this.dataset.m, \'plantilla\')">Cambiar la plantilla</button>' +
+          (s.excepcion ? '<button class="btn btn-ghost" data-f="' + s.fecha + '" data-m="' + s.momento + '" onclick="alimVolverPlantilla(this.dataset.f, this.dataset.m)">Volver a la plantilla</button>' : '') +
+          '<button class="btn btn-ghost" onclick="alimEdit=null;renderAlimentacion()">Cancelar</button>' +
+        '</div></div>';
+    }
+    const prot = s.comida_id ? alimProteina(s.comida_id) : null;
+    return '<div class="alim-celda alim-modo-' + s.modo + '" data-k="' + key + '" onclick="alimEdit=this.dataset.k;renderAlimentacion()" title="Tocar para cambiar">' +
+      '<div class="alim-plato">' + escapeHtml(alimNombreSlot(s)) + '</div>' +
+      (prot !== null ? '<div class="alim-prot">' + alimG(prot) + ' de proteína</div>' : '') +
+      (s.nota ? '<div class="alim-nota">' + escapeHtml(s.nota) + '</div>' : '') +
+      (s.excepcion ? '<div class="alim-marca">Cambiado solo este día</div>' : '') +
+    '</div>';
+  }
+
+  function alimHtmlMenu() {
+    const lunes = alimSemana || alimLunes(todayISO());
+    const hoy = todayISO();
+    const dias = [0,1,2,3,4,5,6].map(function (i) { return addDays(lunes, i); });
+    const cfg = DB.alim.config || {};
+    let head = '<tr><th></th>' + dias.map(function (f, i) {
+      const evs = alimEventosDia(f);
+      return '<th class="' + (f === hoy ? 'alim-hoy' : '') + '"><div class="alim-dia">' + ALIM_DIAS[i] + '</div><div class="alim-fecha">' + alimDdMm(f) + '</div>' +
+        (evs.length ? '<div class="alim-evs">' + evs.map(function (e) { return '<span class="alim-ev" title="En tu calendario">' + escapeHtml(e.title) + '</span>'; }).join('') +
+          '<button class="plan-link" data-f="' + f + '" onclick="alimMarcarLibres(this.dataset.f)">Marcar comidas como libres</button></div>' : '') +
+      '</th>';
+    }).join('') + '</tr>';
+    const filas = ALIM_MOMENTOS.map(function (m) {
+      return '<tr><th class="alim-momento">' + m[1] + '</th>' + dias.map(function (f) {
+        return '<td class="' + (f === hoy ? 'alim-hoy' : '') + '">' + alimCelda(alimSlot(f, m[0])) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    const filaProt = '<tr class="alim-pie"><th class="alim-momento">Proteína</th>' + dias.map(function (f) {
+      const p = alimProteinaDia(f);
+      return '<td>' + (p.conDato ? '<b>' + alimG(p.total) + '</b>' + (p.sinDato ? '<div class="alim-nota">sin contar ' + (p.sinDato === 2 ? 'las 2 comidas' : '1 comida') + '</div>' : '') : '<span class="alim-nota">Sin dato</span>') + '</td>';
+    }).join('') + '</tr>';
+    const filaCob = '<tr class="alim-pie"><th class="alim-momento">Grupos</th>' + dias.map(function (f) {
+      const set = {};
+      ALIM_MOMENTOS.forEach(function (m) { const s = alimSlot(f, m[0]); if (s.comida_id) Object.assign(set, alimGrupos(s.comida_id)); });
+      if (Number(cfg.frutas_por_dia) > 0) set.fruta = true;
+      return '<td><div class="alim-pills">' + ALIM_GRUPOS.map(function (gr) {
+        return '<span class="alim-pill' + (set[gr] ? ' on' : '') + '"' + (gr === 'fruta' ? ' title="Fruta: ' + (Number(cfg.frutas_por_dia) || 0) + ' por día, aparte del menú"' : '') + '>' + ALIM_GRUPO_LABEL[gr] + '</span>';
+      }).join('') + '</div></td>';
+    }).join('') + '</tr>';
+    return alimSemanaNav() + alimViandasHtml() +
+      '<div class="alim-tabla-wrap"><table class="alim-tabla"><thead>' + head + '</thead><tbody>' + filas + filaProt + filaCob + '</tbody></table></div>' +
+      '<div class="alim-ayuda">Tocá una comida para cambiarla. "Solo este día" cambia esa fecha; "Cambiar la plantilla" cambia ese día en todas las semanas. Los eventos de tu calendario aparecen como referencia: si ese día comés afuera, usá "Marcar comidas como libres". Los grupos son solo informativos.</div>';
+  }
+
+  async function alimGuardarSlot(fecha, momento, alcance) {
+    const sufijo = fecha + '_' + momento;
+    const comida_id = val('alim_c_' + sufijo) || null;
+    const modo = val('alim_m_' + sufijo) || 'plan';
+    const nota = val('alim_n_' + sufijo) || null;
+    try {
+      if (alcance === 'plantilla') {
+        const dia = alimDiaSemana(fecha);
+        const r = await supabaseClient.from('plantilla_menu').upsert([{ dia_semana: dia, momento: momento, comida_id: comida_id, modo: modo, updated_at: new Date().toISOString() }], { onConflict: 'dia_semana,momento' }).select();
+        if (r.error) throw r.error;
+        DB.alim.plantilla = DB.alim.plantilla.filter(function (x) { return !(x.dia_semana === dia && x.momento === momento); }).concat(r.data);
+        const exc = DB.alim.menu.find(function (m) { return m.fecha === fecha && m.momento === momento; });
+        if (exc) {
+          const d = await supabaseClient.from('menu_semana').delete().eq('id', exc.id);
+          if (d.error) throw d.error;
+          DB.alim.menu = DB.alim.menu.filter(function (m) { return m.id !== exc.id; });
+        }
+      } else {
+        const r = await supabaseClient.from('menu_semana').upsert([{ fecha: fecha, momento: momento, comida_id: comida_id, modo: modo, nota: nota, updated_at: new Date().toISOString() }], { onConflict: 'fecha,momento' }).select();
+        if (r.error) throw r.error;
+        DB.alim.menu = DB.alim.menu.filter(function (m) { return !(m.fecha === fecha && m.momento === momento); }).concat(r.data);
+      }
+      alimEdit = null; renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error guardando: ' + e.message); }
+  }
+
+  async function alimVolverPlantilla(fecha, momento) {
+    const exc = DB.alim.menu.find(function (m) { return m.fecha === fecha && m.momento === momento; });
+    if (!exc) { alimEdit = null; renderAlimentacion(); return; }
+    try {
+      const d = await supabaseClient.from('menu_semana').delete().eq('id', exc.id);
+      if (d.error) throw d.error;
+      DB.alim.menu = DB.alim.menu.filter(function (m) { return m.id !== exc.id; });
+      alimEdit = null; renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function alimMarcarLibres(fecha) {
+    try {
+      const filas = ALIM_MOMENTOS.map(function (m) { return { fecha: fecha, momento: m[0], comida_id: null, modo: 'libre', nota: 'Como afuera', updated_at: new Date().toISOString() }; });
+      const r = await supabaseClient.from('menu_semana').upsert(filas, { onConflict: 'fecha,momento' }).select();
+      if (r.error) throw r.error;
+      DB.alim.menu = DB.alim.menu.filter(function (m) { return m.fecha !== fecha; }).concat(r.data);
+      renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  // ---------- Mi semana (solo con botón explícito) ----------
+  async function alimAgregarMiSemana(inputId, texto) {
+    const fecha = val(inputId);
+    if (!fecha) { alert('Elegí una fecha.'); return; }
+    try {
+      const r = await supabaseClient.from('planificador_semanal').insert([{ fecha: fecha, texto: texto }]).select();
+      if (r.error) throw r.error;
+      if (DB.planner) DB.planner.push(r.data[0]);
+      alert('Agregado a Mi semana el ' + fmtDate(fecha) + '.');
+    } catch (e) { alert('Error agregando a Mi semana: ' + e.message); }
+  }
+  function alimMiSemanaHtml(id, etiqueta, texto) {
+    return '<div class="alim-misemana"><span>' + etiqueta + '</span>' +
+      '<input class="form-input" type="date" id="' + id + '" value="' + todayISO() + '">' +
+      '<button class="btn btn-ghost" data-id="' + id + '" data-t="' + escapeHtml(texto) + '" onclick="alimAgregarMiSemana(this.dataset.id, this.dataset.t)">Agregar a Mi semana</button></div>';
+  }
+
+  // ---------- Freezer ----------
+  function alimHtmlFreezer() {
+    const hoy = todayISO();
+    const freezables = DB.alim.comidas.filter(function (c) { return c.es_freezer; });
+    const stock = DB.alim.freezer.filter(function (s) { return Number(s.porciones_restantes) > 0; });
+    const filas = stock.map(function (s) {
+      const c = alimComida(s.comida_id);
+      const vence = alimSumarMeses(s.fecha_elaboracion, Number(c && c.duracion_freezer_meses) || 2);
+      const dias = alimDiasEntre(hoy, vence);
+      const color = dias < 0 ? 'var(--red)' : dias <= 14 ? 'var(--accent5)' : 'var(--muted)';
+      return '<tr><td>' + escapeHtml(c ? c.nombre : 'Preparación borrada') + '</td>' +
+        '<td style="text-align:right;font-family:var(--mono)">' + s.porciones_restantes + ' de ' + s.porciones_iniciales + '</td>' +
+        '<td style="font-family:var(--mono);font-size:11px">' + fmtDate(s.fecha_elaboracion) + '</td>' +
+        '<td style="font-family:var(--mono);font-size:11px;color:' + color + '">' + fmtDate(vence) + ' · ' + (dias < 0 ? 'vencida' : dias === 0 ? 'vence hoy' : 'faltan ' + dias + ' días') + '</td>' +
+        '<td style="text-align:right;white-space:nowrap"><button class="btn btn-accent alim-btn-sm" data-id="' + s.id + '" onclick="alimUsarPorcion(this.dataset.id)">Usé una porción</button> ' +
+        '<button class="btn btn-ghost alim-btn-sm" style="color:var(--red)" data-id="' + s.id + '" onclick="alimBorrarStock(this.dataset.id)">Eliminar</button></td></tr>';
+    }).join('');
+    const catalogo = freezables.map(function (c) {
+      const p = alimProteina(c.id);
+      return '<div class="alim-prep"><div class="alim-prep-tit">' + escapeHtml(c.nombre) + '</div>' +
+        '<div class="alim-prep-dato">' + c.porciones + ' porciones por tanda' + (p !== null ? ' · ' + alimG(p) + ' de proteína por porción' : '') + '</div>' +
+        (c.ingredientes_tanda ? '<div class="alim-prep-dato">Tanda: ' + escapeHtml(c.ingredientes_tanda) + '</div>' : '') +
+        (c.como_recalentar ? '<div class="alim-prep-dato">Recalentar: ' + escapeHtml(c.como_recalentar) + '</div>' : '') +
+        '<div class="alim-prep-dato">' + escapeHtml(c.notas || ('Dura ' + alimNum(c.duracion_freezer_meses || 2) + ' meses.')) + (c.incluida_compras ? ' Incluida en la lista de compras.' : '') + '</div></div>';
+    }).join('');
+    return alimViandasHtml() +
+      '<div class="card alim-bloque"><div class="alim-bloque-tit">Cociné una tanda</div>' +
+        '<div class="alim-form-fila">' +
+          '<select class="form-input" id="alim_fz_c" onchange="var c=alimComida(this.value);if(c)document.getElementById(\'alim_fz_p\').value=c.porciones">' +
+            '<option value="">Elegí la preparación</option>' + freezables.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.nombre) + '</option>'; }).join('') + '</select>' +
+          '<input class="form-input" id="alim_fz_p" type="number" min="1" step="1" placeholder="Porciones" style="max-width:110px">' +
+          '<input class="form-input" id="alim_fz_f" type="date" value="' + hoy + '" style="max-width:150px" title="Día que cocinaste">' +
+          '<button class="btn btn-accent" onclick="alimCargarTanda()">Guardar en el freezer</button>' +
+        '</div>' + alimMiSemanaHtml('alim_ms_cocina', 'Día de cocina:', 'Cocinar viandas para el freezer') + '</div>' +
+      '<div class="card alim-bloque" style="overflow:hidden"><div class="alim-bloque-tit">En el freezer</div>' +
+        (filas ? '<table class="mov-table"><thead><tr><th>Preparación</th><th style="text-align:right">Porciones</th><th>Cocinado</th><th>Vence</th><th></th></tr></thead><tbody>' + filas + '</tbody></table>'
+               : '<div class="empty-desc" style="padding:8px 0">No hay viandas cargadas. Cuando cocines una tanda, cargala arriba.</div>') + '</div>' +
+      '<div class="alim-aviso">No congelar ensaladas crudas, huevos rellenos ni omelette.</div>' +
+      '<div class="alim-bloque-tit" style="margin:16px 0 8px">Preparaciones para el freezer</div><div class="alim-preps">' + catalogo + '</div>';
+  }
+
+  async function alimCargarTanda() {
+    const comida_id = val('alim_fz_c');
+    const porciones = parseInt(val('alim_fz_p'), 10);
+    const fecha = val('alim_fz_f') || todayISO();
+    if (!comida_id) { alert('Elegí la preparación.'); return; }
+    if (!(porciones > 0)) { alert('Poné cuántas porciones.'); return; }
+    try {
+      const r = await supabaseClient.from('freezer_stock').insert([{ comida_id: comida_id, porciones_iniciales: porciones, porciones_restantes: porciones, fecha_elaboracion: fecha }]).select();
+      if (r.error) throw r.error;
+      DB.alim.freezer.push(r.data[0]);
+      renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error guardando: ' + e.message); }
+  }
+
+  async function alimUsarPorcion(id) {
+    const s = DB.alim.freezer.find(function (x) { return x.id === id; });
+    if (!s) return;
+    const quedan = Math.max(0, (Number(s.porciones_restantes) || 0) - 1);
+    try {
+      if (quedan === 0) {
+        const d = await supabaseClient.from('freezer_stock').delete().eq('id', id);
+        if (d.error) throw d.error;
+        DB.alim.freezer = DB.alim.freezer.filter(function (x) { return x.id !== id; });
+      } else {
+        const u = await supabaseClient.from('freezer_stock').update({ porciones_restantes: quedan, updated_at: new Date().toISOString() }).eq('id', id);
+        if (u.error) throw u.error;
+        s.porciones_restantes = quedan;
+      }
+      renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function alimBorrarStock(id) {
+    const s = DB.alim.freezer.find(function (x) { return x.id === id; });
+    if (!s) return;
+    const c = alimComida(s.comida_id);
+    if (!confirm('¿Eliminar del freezer "' + (c ? c.nombre : 'esta tanda') + '"?')) return;
+    try {
+      const d = await supabaseClient.from('freezer_stock').delete().eq('id', id);
+      if (d.error) throw d.error;
+      DB.alim.freezer = DB.alim.freezer.filter(function (x) { return x.id !== id; });
+      renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  // ---------- Compras ----------
+  function alimPeriodoInicio(periodo) { const hoy = todayISO(); return periodo === 'mensual' ? hoy.slice(0, 8) + '01' : alimLunes(hoy); }
+  function alimFactor(periodo) {
+    const cfg = DB.alim.config || {};
+    const personas = Number(cfg.personas) || 1;
+    return periodo === 'mensual' ? personas * (Number(cfg.semanas_por_mes) || 4) : personas;
+  }
+  function alimCompraFila(periodo, inicio, alimentoId) {
+    return DB.alim.compras.find(function (c) { return c.periodo === periodo && c.periodo_inicio === inicio && c.alimento_id === alimentoId; });
+  }
+
+  function alimHtmlCompras() {
+    const periodo = alimComprasPeriodo;
+    const inicio = alimPeriodoInicio(periodo);
+    const factor = alimFactor(periodo);
+    const items = DB.alim.alimentos.filter(function (a) { return a.en_lista && a.frecuencia_compra === periodo && a.cantidad_semanal !== null; });
+    let comprados = 0;
+    const secciones = ALIM_SECCIONES.map(function (sec) {
+      const lista = items.filter(function (a) { return a.seccion === sec[0]; });
+      if (!lista.length) return '';
+      return '<div class="card alim-seccion"><div class="alim-bloque-tit">' + sec[1] + '</div>' + lista.map(function (a) {
+        const fila = alimCompraFila(periodo, inicio, a.id);
+        const hecho = !!(fila && fila.comprado);
+        if (hecho) comprados++;
+        const cant = Number(a.cantidad_semanal) * factor;
+        const qty = alimQtyEdit === a.id
+          ? '<input class="form-input alim-qty-in" id="alim_q_' + a.id + '" type="number" min="0" step="any" value="' + Math.round(cant * 100) / 100 + '"> ' + escapeHtml(a.unidad) +
+            ' <button class="plan-link plan-link-ok" data-id="' + a.id + '" onclick="alimGuardarCantidad(this.dataset.id)">Guardar</button> <button class="plan-link" onclick="alimQtyEdit=null;renderAlimentacion()">Cancelar</button>'
+          : '<span class="alim-qty">' + alimNum(cant) + ' ' + escapeHtml(a.unidad) + '</span> <button class="plan-link" data-id="' + a.id + '" onclick="alimQtyEdit=this.dataset.id;renderAlimentacion()">Cambiar</button>' +
+            ' <button class="plan-link plan-link-del" data-id="' + a.id + '" onclick="alimQuitarDeLista(this.dataset.id)">Quitar</button>';
+        return '<div class="alim-item' + (hecho ? ' hecho' : '') + '"><label><input type="checkbox"' + (hecho ? ' checked' : '') + ' data-id="' + a.id + '" onchange="alimMarcarComprado(this.dataset.id, this.checked)"> ' + escapeHtml(a.nombre) + '</label><span class="alim-item-der">' + qty + '</span></div>';
+      }).join('') + '</div>';
+    }).join('');
+    const titulo = periodo === 'mensual' ? planMesLabel(inicio.slice(0, 7)) : 'Semana del ' + fmtDate(inicio);
+    return '<div class="alim-nav">' +
+        '<button class="btn ' + (periodo === 'semanal' ? 'btn-accent' : 'btn-ghost') + '" onclick="alimComprasPeriodo=\'semanal\';alimQtyEdit=null;renderAlimentacion()">Semanal</button>' +
+        '<button class="btn ' + (periodo === 'mensual' ? 'btn-accent' : 'btn-ghost') + '" onclick="alimComprasPeriodo=\'mensual\';alimQtyEdit=null;renderAlimentacion()">Mensual</button>' +
+        '<div class="alim-nav-label">' + escapeHtml(titulo) + ' · comprado ' + comprados + ' de ' + items.length + '</div>' +
+      '</div>' +
+      '<div class="alim-ayuda" style="margin-top:0">' + (periodo === 'mensual'
+        ? 'Lo que comprás una vez por mes (carnicería para porcionar y congelar, almacén). Cantidad = semanal x ' + ((DB.alim.config && DB.alim.config.semanas_por_mes) || 4) + ' semanas.'
+        : 'Lo que comprás cada semana. Ya incluye las tandas de freezer que van en la lista.') + ' Si cambiás una cantidad, queda para las próximas.</div>' +
+      '<div class="alim-compras">' + (secciones || '<div class="empty-desc">No hay alimentos en esta lista.</div>') + '</div>' +
+      '<div class="card alim-bloque">' + alimMiSemanaHtml('alim_ms_compra', 'Día de compra:', periodo === 'mensual' ? 'Compra mensual de alimentos' : 'Compra semanal de alimentos') +
+      '<div class="alim-bloque-tit" style="margin-top:14px">Agregar un alimento a la lista</div><div class="alim-form-fila">' +
+        '<input class="form-input" id="alim_na_n" placeholder="Nombre">' +
+        '<select class="form-input" id="alim_na_s">' + ALIM_SECCIONES.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select>' +
+        '<input class="form-input" id="alim_na_c" type="number" min="0" step="any" placeholder="Cantidad por semana" style="max-width:150px">' +
+        '<input class="form-input" id="alim_na_u" placeholder="Unidad (kg, u, atado)" style="max-width:150px">' +
+        '<select class="form-input" id="alim_na_f" style="max-width:130px"><option value="semanal">Semanal</option><option value="mensual">Mensual</option></select>' +
+        '<button class="btn btn-accent" onclick="alimAgregarAlimento()">Agregar</button>' +
+      '</div></div>';
+  }
+
+  async function alimMarcarComprado(alimentoId, comprado) {
+    const periodo = alimComprasPeriodo, inicio = alimPeriodoInicio(periodo);
+    const a = alimById(alimentoId);
+    try {
+      const r = await supabaseClient.from('compras_lista').upsert([{ periodo: periodo, periodo_inicio: inicio, alimento_id: alimentoId, cantidad: a ? Number(a.cantidad_semanal) * alimFactor(periodo) : null, comprado: comprado, updated_at: new Date().toISOString() }], { onConflict: 'periodo,periodo_inicio,alimento_id' }).select();
+      if (r.error) throw r.error;
+      DB.alim.compras = DB.alim.compras.filter(function (c) { return !(c.periodo === periodo && c.periodo_inicio === inicio && c.alimento_id === alimentoId); }).concat(r.data);
+      renderAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); renderAlimentacion(); }
+  }
+
+  async function alimGuardarCantidad(alimentoId) {
+    const v = Number(val('alim_q_' + alimentoId));
+    if (!(v >= 0)) { alert('Cantidad inválida.'); return; }
+    const semanal = Math.round((v / alimFactor(alimComprasPeriodo)) * 10000) / 10000;
+    try {
+      const u = await supabaseClient.from('alimentos').update({ cantidad_semanal: semanal, updated_at: new Date().toISOString() }).eq('id', alimentoId);
+      if (u.error) throw u.error;
+      alimById(alimentoId).cantidad_semanal = semanal;
+      alimQtyEdit = null; renderAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function alimQuitarDeLista(alimentoId) {
+    const a = alimById(alimentoId);
+    if (!a || !confirm('¿Quitar "' + a.nombre + '" de la lista de compras? Sigue en el catálogo y en las recetas.')) return;
+    try {
+      const u = await supabaseClient.from('alimentos').update({ en_lista: false, updated_at: new Date().toISOString() }).eq('id', alimentoId);
+      if (u.error) throw u.error;
+      a.en_lista = false; renderAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function alimAgregarAlimento() {
+    const nombre = val('alim_na_n');
+    const cantidad = Number(val('alim_na_c'));
+    if (!nombre) { alert('Poné el nombre.'); return; }
+    if (!(cantidad > 0)) { alert('Poné la cantidad por semana.'); return; }
+    const datos = { seccion: val('alim_na_s') || 'almacen', unidad: val('alim_na_u') || 'u', frecuencia_compra: val('alim_na_f') || 'semanal', cantidad_semanal: cantidad, en_lista: true, updated_at: new Date().toISOString() };
+    try {
+      const existe = DB.alim.alimentos.find(function (a) { return a.nombre.toLowerCase() === nombre.toLowerCase(); });
+      if (existe) {
+        const u = await supabaseClient.from('alimentos').update(datos).eq('id', existe.id);
+        if (u.error) throw u.error;
+        Object.assign(existe, datos);
+      } else {
+        const r = await supabaseClient.from('alimentos').insert([Object.assign({ nombre: nombre }, datos)]).select();
+        if (r.error) throw r.error;
+        DB.alim.alimentos.push(r.data[0]);
+      }
+      alimComprasPeriodo = datos.frecuencia_compra;
+      renderAlimentacion();
+    } catch (e) { alert('Error agregando: ' + e.message); }
+  }
+
+  // ---------- Proteínas ----------
+  function alimHtmlProteinas() {
+    const lunes = alimSemana || alimLunes(todayISO());
+    const cfg = DB.alim.config || {};
+    const obj = cfg.objetivo_proteina_g ? Number(cfg.objetivo_proteina_g) : null;
+    let sumaLV = 0, diasLV = 0;
+    const filas = [0,1,2,3,4,5,6].map(function (i) {
+      const f = addDays(lunes, i);
+      const celdas = ALIM_MOMENTOS.map(function (m) {
+        const s = alimSlot(f, m[0]);
+        const p = s.comida_id ? alimProteina(s.comida_id) : null;
+        return '<td>' + escapeHtml(alimNombreSlot(s)) + '</td><td style="text-align:right;font-family:var(--mono)">' + (p === null ? '—' : alimG(p)) + '</td>';
+      }).join('');
+      const d = alimProteinaDia(f);
+      if (i < 5 && d.conDato) { sumaLV += d.total; diasLV++; }
+      const dif = obj !== null && d.conDato ? Math.round(d.total - obj) : null;
+      return '<tr><td>' + ALIM_DIAS[i] + ' ' + alimDdMm(f) + '</td>' + celdas +
+        '<td style="text-align:right;font-family:var(--mono);font-weight:700">' + (d.conDato ? alimG(d.total) : '—') + '</td>' +
+        (obj !== null ? '<td style="text-align:right;font-family:var(--mono);color:' + (dif === null ? 'var(--muted)' : dif >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (dif === null ? '—' : (dif >= 0 ? '+' : '') + dif + ' g') + '</td>' : '') + '</tr>';
+    }).join('');
+    const promedio = diasLV ? sumaLV / diasLV : null;
+    const platos = DB.alim.comidas.slice().sort(function (a, b) { return (a.tipo === 'vianda') - (b.tipo === 'vianda') || a.nombre.localeCompare(b.nombre); }).map(alimPlatoHtml).join('');
+    return alimSemanaNav() +
+      '<div class="mov-totals" style="margin-bottom:16px">' +
+        '<div class="mov-total-item"><span style="color:var(--muted)">Promedio lunes a viernes</span><span style="font-family:var(--mono);font-weight:700;font-size:16px;color:var(--accent)">' + (promedio === null ? '—' : alimG(promedio)) + '</span></div>' +
+        '<div class="mov-total-item"><span style="color:var(--muted)">Objetivo diario</span><span style="display:flex;gap:6px;align-items:center"><input class="form-input" id="alim_obj" type="number" min="0" step="1" placeholder="Sin definir" value="' + (obj === null ? '' : obj) + '" style="width:110px;padding:5px 8px;font-size:13px"> g <button class="btn btn-ghost alim-btn-sm" onclick="alimGuardarObjetivo()">Guardar</button></span></div>' +
+      '</div>' +
+      '<div class="card" style="overflow:hidden;margin-bottom:16px"><table class="mov-table"><thead><tr><th>Día</th><th>Almuerzo</th><th style="text-align:right">Prot.</th><th>Cena</th><th style="text-align:right">Prot.</th><th style="text-align:right">Total</th>' + (obj !== null ? '<th style="text-align:right">vs objetivo</th>' : '') + '</tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<div class="alim-ayuda">Proteína = gramos de cada ingrediente x proteína cada 100 g / 100 (valores aproximados, alimento crudo). Las comidas libres sin plato no suman.</div>' +
+      '<div class="alim-bloque-tit" style="margin:16px 0 8px">Platos</div>' +
+      '<div class="card alim-bloque"><div class="alim-form-fila"><input class="form-input" id="alim_np_n" placeholder="Nombre del plato nuevo">' +
+        '<select class="form-input" id="alim_np_t" style="max-width:190px"><option value="almuerzo">Almuerzo</option><option value="cena">Cena</option><option value="vianda">Vianda para el freezer</option></select>' +
+        '<button class="btn btn-accent" onclick="alimNuevoPlato()">Crear plato</button></div></div>' +
+      '<div class="alim-platos">' + platos + '</div>';
+  }
+
+  function alimPlatoHtml(c) {
+    const p = alimProteina(c.id);
+    const abierto = alimPlatoAbierto === c.id;
+    let det = '';
+    if (abierto) {
+      const ings = alimIngredientes(c.id);
+      det = '<div class="alim-ings">' + (ings.length ? ings.map(function (i) {
+        const a = alimById(i.alimento_id);
+        const aporte = a ? (Number(i.gramos) || 0) * (Number(a.prot_100g) || 0) / 100 : 0;
+        return '<div class="alim-ing"><span>' + escapeHtml(a ? a.nombre : '—') + '</span><span class="alim-ing-num">' + alimNum(i.gramos) + ' g · ' + alimNum(a ? a.prot_100g : 0) + ' cada 100 g · ' + alimNum(Math.round(aporte * 10) / 10) + ' g prot.</span>' +
+          '<button class="plan-link plan-link-del" data-id="' + i.id + '" onclick="alimBorrarIngrediente(this.dataset.id)">Quitar</button></div>';
+      }).join('') : '<div class="alim-nota">Sin ingredientes cargados.</div>') +
+      '<div class="alim-form-fila" style="margin-top:8px"><select class="form-input" id="alim_ni_a_' + c.id + '"><option value="">Ingrediente</option>' +
+        DB.alim.alimentos.map(function (a) { return '<option value="' + a.id + '">' + escapeHtml(a.nombre) + '</option>'; }).join('') + '</select>' +
+        '<input class="form-input" id="alim_ni_g_' + c.id + '" type="number" min="0" step="any" placeholder="Gramos" style="max-width:110px">' +
+        '<button class="btn btn-ghost alim-btn-sm" data-id="' + c.id + '" onclick="alimAgregarIngrediente(this.dataset.id)">Agregar</button></div></div>';
+    }
+    const tipo = c.tipo === 'vianda' ? 'Vianda' : c.tipo === 'cena' ? 'Cena' : 'Almuerzo';
+    return '<div class="alim-plato-item"><div class="alim-plato-cab" data-id="' + c.id + '" onclick="alimPlatoAbierto=(alimPlatoAbierto===this.dataset.id?null:this.dataset.id);renderAlimentacion()">' +
+      '<span>' + escapeHtml(c.nombre) + ' <span class="alim-nota">' + tipo + '</span></span><span style="font-family:var(--mono)">' + (p === null ? 'sin dato' : alimG(p)) + '</span></div>' + det + '</div>';
+  }
+
+  async function alimGuardarObjetivo() {
+    const v = val('alim_obj');
+    const objetivo = v === '' ? null : Number(v);
+    if (objetivo !== null && !(objetivo > 0)) { alert('Poné un número mayor a cero o dejalo vacío.'); return; }
+    try {
+      if (DB.alim.config) {
+        const u = await supabaseClient.from('config_alimentacion').update({ objetivo_proteina_g: objetivo, updated_at: new Date().toISOString() }).eq('id', DB.alim.config.id);
+        if (u.error) throw u.error;
+        DB.alim.config.objetivo_proteina_g = objetivo;
+      } else {
+        const r = await supabaseClient.from('config_alimentacion').insert([{ objetivo_proteina_g: objetivo }]).select();
+        if (r.error) throw r.error;
+        DB.alim.config = r.data[0];
+      }
+      renderAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function alimNuevoPlato() {
+    const nombre = val('alim_np_n'), tipo = val('alim_np_t') || 'almuerzo';
+    if (!nombre) { alert('Poné el nombre del plato.'); return; }
+    const datos = { nombre: nombre, tipo: tipo };
+    if (tipo === 'vianda') Object.assign(datos, { es_freezer: true, porciones: 4, duracion_freezer_meses: 2 });
+    try {
+      const r = await supabaseClient.from('comidas').insert([datos]).select();
+      if (r.error) throw r.error;
+      DB.alim.comidas.push(r.data[0]);
+      alimPlatoAbierto = r.data[0].id;
+      renderAlimentacion();
+    } catch (e) { alert('Error creando el plato: ' + e.message); }
+  }
+
+  async function alimAgregarIngrediente(comidaId) {
+    const alimento_id = val('alim_ni_a_' + comidaId), gramos = Number(val('alim_ni_g_' + comidaId));
+    if (!alimento_id || !(gramos > 0)) { alert('Elegí el ingrediente y los gramos.'); return; }
+    try {
+      const r = await supabaseClient.from('comida_ingredientes').insert([{ comida_id: comidaId, alimento_id: alimento_id, gramos: gramos }]).select();
+      if (r.error) throw r.error;
+      DB.alim.ingredientes.push(r.data[0]);
+      renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  async function alimBorrarIngrediente(id) {
+    try {
+      const d = await supabaseClient.from('comida_ingredientes').delete().eq('id', id);
+      if (d.error) throw d.error;
+      DB.alim.ingredientes = DB.alim.ingredientes.filter(function (i) { return i.id !== id; });
+      renderAlimentacion(); renderHomeAlimentacion();
+    } catch (e) { alert('Error: ' + e.message); }
+  }
+
+  // ---------- Inicio: "Hoy se come" (informativo, no es una tarea) ----------
+  function renderHomeAlimentacion() {
+    const el = document.getElementById('homeAlimentacion');
+    if (!el) return;
+    if (!alimHayPlan()) {
+      el.innerHTML = '<div class="empty-state" style="padding:16px 0"><div class="empty-desc">' + (DB.alim && DB.alim.error ? 'No se pudo cargar Alimentación.' : 'Todavía no cargaste tu plan de comidas.') + '</div></div>';
+      return;
+    }
+    const hoy = todayISO(), manana = addDays(hoy, 1);
+    const lineas = ALIM_MOMENTOS.map(function (m) {
+      const s = alimSlot(hoy, m[0]);
+      const p = s.comida_id ? alimProteina(s.comida_id) : null;
+      return '<div class="alim-home-fila"><span style="color:var(--muted)">' + m[1] + '</span><span>' + escapeHtml(alimNombreSlot(s)) + (p !== null ? ' <span class="alim-nota">' + alimG(p) + '</span>' : '') + '</span></div>';
+    }).join('');
+    const d = alimProteinaDia(hoy);
+    const sacar = ALIM_MOMENTOS.map(function (m) { return alimSlot(manana, m[0]); })
+      .filter(function (s) { return s.modo === 'vianda' && s.comida_id; })
+      .map(function (s) { return alimComida(s.comida_id).nombre; });
+    const v = alimViandas7();
+    el.innerHTML = lineas +
+      '<div class="alim-home-fila"><span style="color:var(--muted)">Proteína del día</span><span style="font-family:var(--mono);font-weight:700">' + (d.conDato ? alimG(d.total) : '—') + '</span></div>' +
+      (sacar.length ? '<div class="alim-aviso" style="margin-top:8px">Sacar del freezer: ' + sacar.map(escapeHtml).join(', ') + '</div>' : '') +
+      (v.enFreezer < v.necesarias ? '<div class="alim-aviso alim-aviso-alerta" style="margin-top:8px">Viandas para los próximos 7 días: ' + v.necesarias + '. En freezer: ' + v.enFreezer + '.</div>' : '');
+  }
 
   /* =========================================================
      PREVISIÓN — planilla mensual en 4 columnas
